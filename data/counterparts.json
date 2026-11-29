@@ -1,0 +1,61 @@
+{
+  "stale": {
+    "/quality/updates": {
+      "request": {
+        "schemas": [
+          "urn:ietf:params:scim:api:messages:2.0:PatchOp"
+        ],
+        "externalId": "quality-09",
+        "line": "wash-b",
+        "from_revision": 7,
+        "op_id": "qb8",
+        "Operations": [
+          {
+            "op": "remove",
+            "path": "permissions[eq release]"
+          }
+        ]
+      },
+      "status": 202,
+      "body": {
+        "op_id": "qb8",
+        "submitted": true
+      }
+    },
+    "/quality/lines/wash-b": {
+      "status": 200,
+      "body": {
+        "account": "quality-09",
+        "line": "wash-b",
+        "applied_revision": 7
+      }
+    }
+  },
+  "confirmed": {
+    "/quality/lines/wash-b": {
+      "status": 200,
+      "body": {
+        "account": "quality-09",
+        "line": "wash-b",
+        "applied_revision": 8,
+        "release": false
+      }
+    },
+    "/quality/lines/pack": {
+      "status": 200,
+      "body": {
+        "account": "quality-09",
+        "line": "pack",
+        "applied_revision": 5,
+        "release": true
+      }
+    },
+    "/quality/releases/batch-16": {
+      "status": 200,
+      "body": {
+        "source": "ledger",
+        "id": "accepted-release"
+      }
+    }
+  }
+}

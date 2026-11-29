@@ -1,0 +1,143 @@
+{
+  "directory-a": {
+    "page-one": {
+      "sync_id": "a61",
+      "as_of": 13,
+      "schemas": [
+        "urn:ietf:params:scim:api:messages:2.0:ListResponse"
+      ],
+      "totalResults": 3,
+      "startIndex": 1,
+      "itemsPerPage": 2,
+      "Resources": [
+        {
+          "externalId": "n19",
+          "active": true,
+          "sites": [
+            "press"
+          ]
+        },
+        {
+          "externalId": "n21",
+          "active": true,
+          "sites": [
+            "wash-b"
+          ]
+        }
+      ]
+    },
+    "page-two": {
+      "sync_id": "a61",
+      "as_of": 13,
+      "schemas": [
+        "urn:ietf:params:scim:api:messages:2.0:ListResponse"
+      ],
+      "totalResults": 3,
+      "startIndex": 3,
+      "itemsPerPage": 1,
+      "Resources": [
+        {
+          "externalId": "n23",
+          "active": true,
+          "sites": [
+            "mix"
+          ]
+        }
+      ]
+    },
+    "disable": {
+      "schemas": [
+        "urn:ietf:params:scim:api:messages:2.0:PatchOp"
+      ],
+      "externalId": "n21",
+      "issued_revision": 14,
+      "Operations": [
+        {
+          "op": "replace",
+          "path": "active",
+          "value": false
+        }
+      ]
+    }
+  },
+  "directory-b": {
+    "active": {
+      "externalId": "n19",
+      "active": true,
+      "sites": [
+        "pack"
+      ],
+      "issued_revision": 9
+    },
+    "same-name": {
+      "externalId": "n21",
+      "displayName": "陈林",
+      "active": true,
+      "sites": [
+        "dry"
+      ],
+      "issued_revision": 9
+    }
+  },
+  "identity-links": {
+    "person-links": {
+      "person_links": [
+        {
+          "person": "p21",
+          "source": "directory-a",
+          "externalId": "n21"
+        },
+        {
+          "person": "p21",
+          "source": "directory-b",
+          "externalId": "n19"
+        },
+        {
+          "person": "p91",
+          "source": "directory-b",
+          "externalId": "n21"
+        }
+      ]
+    }
+  },
+  "quality-center": {
+    "certification": {
+      "person": "p21",
+      "permissions": {
+        "wash-b": [
+          "read",
+          "release"
+        ],
+        "pack": [
+          "read",
+          "release"
+        ]
+      },
+      "issued_revision": 71
+    },
+    "line-update": {
+      "person": "p21",
+      "line": "wash-b",
+      "permission": "release",
+      "issued_revision": 72,
+      "allowed": false
+    }
+  },
+  "ledger": {
+    "before": {
+      "account": "quality-09",
+      "person": "p21",
+      "applied_revision": {
+        "wash-b": 7,
+        "pack": 5
+      }
+    },
+    "accepted-release": {
+      "entry": "batch-16",
+      "account": "quality-09",
+      "line": "wash-b",
+      "decided_at": 10,
+      "local_revision": 7
+    }
+  }
+}
